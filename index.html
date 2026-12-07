@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diskret Kombinatorika</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="w">
+<header>
+<h1>Diskret Kombinatorika</h1>
+<p class="sub">Takrorli va takrorsiz o‘rin almashtirish, o‘rinlashtirish, guruhlash hamda ko‘phad formulasi: hisoblang, holatlarni ko‘ring va qoidani tushuning.</p>
+<div class="md"><div class="seg" role="group" aria-label="Rejim"><button id="m0" aria-pressed="true">Oddiy</button><button id="m1" aria-pressed="false">Ilg‘or</button></div><span class="mh" id="mh"></span></div>
+</header>
+<nav aria-label="Bo‘limlar"><a href="#guide">Qo‘llanma</a><span class="ng">Takrorli:</span><a href="#perm">O‘rin almashtirish</a><a href="#arr">O‘rinlashtirish</a><a href="#comb">Guruhlash</a><a href="#multi">Ko‘phad</a><span class="ng">Takrorsiz:</span><a href="#nperm">O‘rin almashtirish</a><a href="#narr">O‘rinlashtirish</a><a href="#ncomb">Guruhlash</a></nav>
+<main>
+<section class="pn" id="p-guide">
+<h2>Qaysi formulani tanlayman?</h2>
+<p class="sub">Ikki savolga javob bering: tartib muhimmi va barcha elementlar ishlatiladimi?</p>
+<div class="gd">
+<div><p class="q">Barcha elementlar ishlatiladi, ba’zilari bir xil</p><h3>Takrorli o‘rin almashtirish</h3><p>Ta’rif: n ta elementni qatorga qo‘yish usullari, bunda n₁ tasi bir xil, n₂ tasi bir xil va hokazo.</p><div class="fm">P = n! / (n₁!·n₂!·…·nₖ!)</div><p>Misol: MAMA. n=4, M×2, A×2: 4!/(2!·2!) = 6.</p></div>
+<div><p class="q">Tartib muhim, element qayta ishlatiladi</p><h3>Takrorli o‘rinlashtirish</h3><p>Ta’rif: n ta turli elementdan m ta joyga tartib bilan tanlash, har element istalgancha marta kelishi mumkin.</p><div class="fm">Āₙᵐ = nᵐ</div><p>Misol: 1, 2, 3 raqamlaridan ikki xonali son: 3² = 9.</p></div>
+<div><p class="q">Tartib muhim emas, element qayta tanlanadi</p><h3>Takrorli guruhlash</h3><p>Ta’rif: n ta turli elementdan m tasini tanlash. Faqat tarkib farq qiladi, tartib hisobga olinmaydi.</p><div class="fm">C̄ₙᵐ = C(n+m−1, m)</div><p>Misol: 3 xil shirinlikdan 2 ta olish: C(4,2) = 6.</p></div>
+<div><p class="q">Qavsli ifodani darajaga ko‘tarish</p><h3>Ko‘phad formulasi</h3><p>Ta’rif: (x₁+…+xₘ)ⁿ yoyilmasi. Har bir had koeffitsienti takrorli o‘rin almashtirishlar soniga teng.</p><div class="fm">n! / (k₁!·…·kₘ!), k₁+…+kₘ = n</div><p>Misol: (a+b)² = a² + 2ab + b². Koeffitsientlar: 1, 2, 1.</p></div>
+</div>
+<h2>Takrorsiz kombinatsiyalar</h2>
+<p class="sub">Elementlar turli va har biri bir martadan ishlatiladi.</p>
+<div class="gd">
+<div><p class="q">Barcha elementlar ishlatiladi</p><h3>O‘rin almashtirish</h3><p>Ta’rif: n ta elementli kombinatsiyalar bir-biridan faqat elementlarining tartibi bilan farq qiladi.</p><div class="fm">Pₙ = n!</div><p>Misol: P₃ = 3! = 6.</p></div>
+<div><p class="q">m tasi tanlanadi, tartib muhim</p><h3>O‘rinlashtirish</h3><p>Ta’rif: n ta elementdan m tadan kombinatsiyalar, ular tarkibi yoki tartibi bilan farq qiladi.</p><div class="fm">Aₙᵐ = n! / (n−m)!</div><p>Misol: A₅² = 5!/3! = 20.</p></div>
+<div><p class="q">m tasi tanlanadi, tartib muhim emas</p><h3>Guruhlash</h3><p>Ta’rif: n ta elementdan m tadan kombinatsiyalar, ular faqat tarkibi bilan farq qiladi.</p><div class="fm">Cₙᵐ = n! / ((n−m)!·m!)</div><p>Misol: C₅² = 5!/(3!·2!) = 10.</p></div>
+</div>
+<p class="nt">Eslatma: 0! = 1 va 1! = 1. Hisoblagichlarda belgilar sifatida raqam va harflardan foydalaning.</p>
+</section>
+<section class="pn" id="p-perm" hidden></section>
+<section class="pn" id="p-arr" hidden></section>
+<section class="pn" id="p-comb" hidden></section>
+<section class="pn" id="p-multi" hidden></section>
+<section class="pn" id="p-nperm" hidden></section>
+<section class="pn" id="p-narr" hidden></section>
+<section class="pn" id="p-ncomb" hidden></section>
+</main>
+</div>
+<script>
+(function(){
+ function bn(t){var d=document.createElement("div");d.setAttribute("role","alert");d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99;background:#b42318;color:#fff;padding:.8rem 1rem;font:14px/1.4 system-ui,sans-serif";d.textContent=t;document.body.appendChild(d)}
+ addEventListener("error",function(e){
+  if(e.target&&e.target!==window&&(e.target.src||e.target.href)){if(e.target.src)bn("Fayl yuklanmadi: "+e.target.src.split("/").pop()+". Barcha fayllar bitta papkada bo‘lishi kerak.");return}
+  bn("Xato: "+e.message+(e.filename?" ("+e.filename.split("/").pop()+":"+e.lineno+")":""))},true);
+ addEventListener("load",function(){
+  if(typeof Comb==="undefined")bn("combinatorics.js yuklanmadi.");
+  else if(!Comb.gA||!Comb.countP)bn("combinatorics.js eski versiya. Uni yangisi bilan almashtiring.")})
+})();
+</script>
+<script src="combinatorics.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

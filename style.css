@@ -1,0 +1,53 @@
+:root{--bg:#f5f7f9;--sf:#fff;--ink:#15202b;--mu:#586474;--ln:#dbe1e8;--ac:#0f766e;--acs:#e2f2f0;--on:#fff;--er:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1316;--sf:#141d21;--ink:#e6eef0;--mu:#93a3a8;--ln:#26343a;--ac:#5fd4c4;--acs:#16302f;--on:#05201c;--er:#ff8a7a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1316;--sf:#141d21;--ink:#e6eef0;--mu:#93a3a8;--ln:#26343a;--ac:#5fd4c4;--acs:#16302f;--on:#05201c;--er:#ff8a7a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:56rem;margin:0 auto;padding:1.25rem 1rem 3rem}
+h1{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.2;margin:.2rem 0 .4rem;font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.3rem;margin:.2rem 0 .8rem}
+h3{font-size:1rem;margin:0 0 .3rem}
+p{margin:.3rem 0}
+.sub{color:var(--mu);max-width:42rem}
+.md{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:.6rem;overflow:hidden;background:var(--sf)}
+.seg button{border:0;background:none;color:var(--ink);font:inherit;padding:.5rem 1rem;cursor:pointer;min-height:2.5rem}
+.seg button[aria-pressed="true"]{background:var(--ac);color:var(--on);font-weight:600}
+.mh{color:var(--mu);font-size:.9rem}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding-bottom:.6rem;margin-bottom:1rem;border-bottom:1px solid var(--ln)}
+.ng{color:var(--mu);font-size:.85rem;margin-left:.5rem}
+nav a{white-space:nowrap;padding:.5rem .9rem;border-radius:.6rem;color:var(--ink);text-decoration:none;border:1px solid transparent}
+nav a[aria-current="page"]{background:var(--acs);color:var(--ac);border-color:var(--ac);font-weight:600}
+.pn{background:var(--sf);border:1px solid var(--ln);border-radius:.9rem;padding:1.1rem}
+.pn[hidden]{display:none}
+details{border:1px solid var(--ln);border-radius:.6rem;padding:.5rem .8rem;margin:.6rem 0 1rem;background:var(--bg)}
+summary{cursor:pointer;font-weight:600}
+.fm{font-size:1.1rem;padding:.5rem .8rem;margin:.5rem 0;background:var(--acs);border-radius:.5rem;overflow-x:auto}
+label{display:block;font-weight:600;margin:.8rem 0 .3rem}
+input{width:100%;font:inherit;font-size:1.1rem;padding:.6rem .8rem;border:1px solid var(--ln);border-radius:.6rem;background:var(--bg);color:var(--ink);letter-spacing:.06em}
+.kb{display:flex;flex-wrap:wrap;gap:.3rem;margin:.6rem 0}
+.kb button{min-width:2.4rem;height:2.4rem;border:1px solid var(--ln);border-radius:.45rem;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;padding:0}
+.ac{display:flex;gap:.6rem;margin:1rem 0 .4rem;flex-wrap:wrap}
+.pr,.sc,.dlb{font:inherit;padding:.65rem 1.2rem;border-radius:.6rem;cursor:pointer;min-height:2.75rem}
+.pr{background:var(--ac);color:var(--on);border:0;font-weight:600}
+.sc,.dlb{background:none;color:var(--ink);border:1px solid var(--ln)}
+.dlb{display:inline-block;margin-top:.6rem}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.er{color:var(--er);font-weight:500}
+.cnt{margin:1rem 0 .4rem;padding-top:1rem;border-top:1px solid var(--ln)}
+.cnt small{display:block;color:var(--mu)}
+.big{font-size:clamp(1.7rem,7vw,2.6rem);font-weight:700;color:var(--ac);word-break:break-all;line-height:1.15;font-variant-numeric:tabular-nums}
+.sp{padding-left:1.3rem;margin:.6rem 0;word-break:break-word}
+.sp li{margin:.3rem 0}
+ol.st{list-style:none;margin:.5rem 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.35rem;max-height:26rem;overflow:auto}
+ol.st.wd{grid-template-columns:1fr}
+ol.st li{border:1px solid var(--ln);border-radius:.4rem;padding:.2rem .5rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+ol.st li i{color:var(--mu);font-style:normal;font-size:.8rem;margin-right:.5rem}
+ol.st li b{color:var(--ac);margin-right:.4rem}
+ol.st li small{display:block;color:var(--mu)}
+.nt{color:var(--mu);font-size:.9rem}
+.gd{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin:.8rem 0}
+.gd>div{border:1px solid var(--ln);border-radius:.6rem;padding:.8rem;background:var(--bg)}
+.q{font-weight:600;color:var(--ac)}
+@media (prefers-reduced-motion:no-preference){nav a,.seg button{transition:background .15s}}
