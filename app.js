@@ -92,8 +92,25 @@ function setMode(v){adv=v;$("#m0").setAttribute("aria-pressed",!v);$("#m1").setA
  $("#mh").textContent=v?"Formulaga qo‘yib, qadamma-qadam hisob ko‘rsatiladi.":"Faqat yakuniy natija ko‘rsatiladi.";Object.values(runs).forEach(f=>f())}
 $("#m0").onclick=()=>setMode(false);$("#m1").onclick=()=>setMode(true);setMode(false);
 const names=["guide","perm","arr","comb","multi","nperm","narr","ncomb"];
+let repeatMode=true;
 function route(){let h=location.hash.slice(1);if(!names.includes(h))h="guide";
  names.forEach(n=>{$("#p-"+n).hidden=n!==h});
+ if(["nperm","narr","ncomb"].includes(h))repeatMode=false;
+ if(["perm","arr","comb","multi"].includes(h))repeatMode=true;
+ $("#r0").setAttribute("aria-pressed",repeatMode);
+ $("#r1").setAttribute("aria-pressed",!repeatMode);
  document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.hash==="#"+h)||a.removeAttribute("aria-current"));
  document.querySelectorAll("nav a").forEach(a=>{if(a.hash==="#"+h)a.setAttribute("aria-current","page")})}
 addEventListener("hashchange",route);route();
+function setRepeatMode(repeated){
+ repeatMode=repeated;
+ $("#r0").setAttribute("aria-pressed",repeated);
+ $("#r1").setAttribute("aria-pressed",!repeated);
+ const h=location.hash.slice(1);
+ const inRepeat=["perm","arr","comb","multi"].includes(h);
+ const inNoRepeat=["nperm","narr","ncomb"].includes(h);
+ if(repeated&&inNoRepeat){location.hash="perm"}
+ else if(!repeated&&inRepeat){location.hash="nperm"}
+}
+$("#r0").onclick=()=>setRepeatMode(true);
+$("#r1").onclick=()=>setRepeatMode(false);
