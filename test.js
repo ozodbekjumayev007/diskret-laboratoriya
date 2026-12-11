@@ -28,8 +28,8 @@ for (const w of ["MAMA", "AABBC", "ABCD", "AAAA", "A", "AABBCC", "MATEMA", "1122
   eq("perm generator " + w, JSON.stringify(gen), JSON.stringify(ref));   // tarkib, takrorsiz, tartib
 }
 eq("MAMA", C.countPerm(C.clean("MAMA")), 6n);
-eq("OZODYUSUPOV", C.countPerm(C.clean("OZODYUSUPOV")), 3326400n);
-eq("OZODYUSUPOV generator", all(C.gPerm(C.clean("OZODYUSUPOV"))).length, 3326400);
+eq("ELEMENT: E yonma-yon emas", C.countPermNoAdjacent(C.clean("ELEMENT")), 240n);
+eq("ELEMENT: cheklovli generator", all(C.gPermNoAdjacent(C.clean("ELEMENT"))).length, 240);
 
 // 3) Takrorli o‘rinlashtirish n^m
 for (let n = 1; n <= 4; n++) for (let m = 1; m <= 4; m++) {

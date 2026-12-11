@@ -81,6 +81,31 @@ const Comb = (() => {
       x[j]++; for (let k = j + 1; k < m; k++) x[k] = x[k - 1] + 1;
     }
   }
-  return { countP, countA, countC, gA, gC, fa, Cn, clean, uniq, take, countPerm, countArr, countComb, countTerms, coef, gPerm, gArr, gCmb, gMul };
+  const countPermNoAdjacent = a => {
+    const u = uniq(a), c = u.map(ch => a.filter(x => x === ch).length);
+    const memo = new Map(), n = a.length;
+    const key = (k, last) => k.join(",") + "|" + last;
+    function dp(k, last) {
+      if (k.every(v => v === 0)) return 1n;
+      const mk = key(k, last); if (memo.has(mk)) return memo.get(mk);
+      let sum = 0n;
+      for (let i = 0; i < u.length; i++) {
+        if (k[i] && i !== last) { k[i]--; sum += dp(k, i); k[i]++; }
+      }
+      memo.set(mk, sum); return sum;
+    }
+    return dp(c, -1);
+  };
+  function* gPermNoAdjacent(a) {
+    const u = uniq(a), c = u.map(ch => a.filter(x => x === ch).length), cur = [];
+    function* r(last) {
+      if (cur.length === a.length) { yield cur.join(" "); return; }
+      for (let i = 0; i < u.length; i++) if (c[i] && i !== last) {
+        c[i]--; cur.push(u[i]); yield* r(i); cur.pop(); c[i]++;
+      }
+    }
+    yield* r(-1);
+  }
+  return { countP, countA, countC, gA, gC, fa, Cn, clean, uniq, take, countPerm, countPermNoAdjacent, countArr, countComb, countTerms, coef, gPerm, gPermNoAdjacent, gArr, gCmb, gMul };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Comb;

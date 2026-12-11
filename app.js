@@ -1,5 +1,5 @@
 "use strict";
-const {countP,countA,countC,gA,gC,fa,Cn,clean,uniq,take,countPerm,countArr,countComb,countTerms,coef,gPerm,gArr,gCmb,gMul}=Comb;
+const {countP,countA,countC,gA,gC,fa,Cn,clean,uniq,take,countPerm,countPermNoAdjacent,countArr,countComb,countTerms,coef,gPerm,gPermNoAdjacent,gArr,gCmb,gMul}=Comb;
 const $=(s,r=document)=>r.querySelector(s);
 const LIM=1000,DL=500000;
 let adv=false,runs={};
@@ -20,6 +20,7 @@ function build(id){
  p.innerHTML=`<h2>${t}</h2><details><summary>Qisqa nazariya</summary><p>${d}</p><div class="fm">${f}</div><p><b>Misol:</b> ${ex}</p></details>
  <label for="i-${id}">Belgilar (raqam yoki harf)</label><input id="i-${id}" maxlength="150" autocomplete="off" placeholder="Masalan: MATEMATIKA">
  <div class="kb" role="group" aria-label="Belgilar tugmalari"></div>
+ ${id==="perm"?`<label><input id="na-${id}" type="checkbox"> Bir xil belgilar yonma-yon turmasin</label>`:""}
  ${need?`<label for="m-${id}">m — nechtadan olinadi</label><input id="m-${id}" type="number" min="1" max="150" inputmode="numeric" value="3">`:""}
  <div class="ac"><button class="pr">Hisoblash</button><button class="sc">Tozalash</button></div>
  ${id[0]==="n"?`<p class="nt">Belgilar turli bo‘lishi shart: takrorlangan belgi xato hisoblanadi.</p>`:need?`<p class="nt">Kiritilgan har bir belgi alohida element hisoblanadi: n = belgilar soni.</p>`:""}
@@ -63,10 +64,13 @@ function run(id){
  if(!a.length)return err(id,"Belgilarni kiriting yoki tugmalardan tanlang.");
  if(id==="perm"){
   const n=a.length,mp=new Map();a.forEach(c=>mp.set(c,(mp.get(c)||0)+1));
-  const g=[...mp].sort((x,y)=>x[0]<y[0]?-1:1);let den=1n;g.forEach(([,k])=>den*=fa(k));const cnt=countPerm(a);
+  const g=[...mp].sort((x,y)=>x[0]<y[0]?-1:1);let den=1n;g.forEach(([,k])=>den*=fa(k));
+  const noAdjacent=Boolean($("#na-perm")?.checked);
+  const cnt=noAdjacent?countPermNoAdjacent(a):countPerm(a);
   const rep=g.filter(x=>x[1]>1).map(x=>x[1]+"!").join("·")||"1";
-  return out(id,{label:"Barcha takrorli o‘rin almashtirishlar soni",count:cnt,
-   steps:[`Elementlar soni: n = ${n}.`,`Takrorlanishlar: ${g.map(([c,k])=>`${c}×${k}`).join(", ")}.`,`Formula: P = n! / (n₁!·n₂!·…·nₖ!).`,`Qo‘yamiz: ${n}! / (${rep}) = ${sh(fa(n))} / ${sh(den)} = <b>${cnt}</b>.`],mk:()=>gPerm(a)});
+  const rule=noAdjacent?` Shart: bir xil belgilar yonma-yon turmaydi.`:"";
+  return out(id,{label:noAdjacent?"Yonma-yon takrorlanmagan o‘rin almashtirishlar soni":"Barcha takrorli o‘rin almashtirishlar soni",count:cnt,
+   steps:[`Elementlar soni: n = ${n}.`,`Takrorlanishlar: ${g.map(([c,k])=>`${c}×${k}`).join(", ")}.`,noAdjacent?`Formula/rekursiya: oldingi belgi bilan bir xil bo‘lmasin.`:`Formula: P = n! / (n₁!·n₂!·…·nₖ!).`,`Qo‘yamiz: ${noAdjacent?"cheklov qo‘llanildi":`${n}! / (${rep}) = ${sh(fa(n))} / ${sh(den)}`} = <b>${cnt}</b>.${rule}`],mk:()=>noAdjacent?gPermNoAdjacent(a):gPerm(a)});
  }
  if(id[0]==="n"){
   const dup=a.filter((c,i)=>a.indexOf(c)!==i);
